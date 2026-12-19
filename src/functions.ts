@@ -8,7 +8,10 @@ export const highBitFlag = 0x20000000000000n
  */
 export const MASK53 = 0x1fffffffffffffn
 
-export function GetVariableLong(x: number | bigint, signed = true): bigint | null {
+export function GetVariableLong(
+	x: number | bigint,
+	signed = true,
+): bigint | null {
 	if (typeof x === "number") {
 		if (isNaN(x)) return 0n
 		else if (!Number.isFinite(x)) return null
@@ -17,7 +20,8 @@ export function GetVariableLong(x: number | bigint, signed = true): bigint | nul
 	const value = BigInt(x)
 	// Check if the value is within the range for 64-bit integers.
 	// If it's out of this range, return null.
-	if (value < -9223372036854776000n || value > 9223372036854776000n) return null
+	if (value < -9223372036854776000n || value > 9223372036854776000n)
+		return null
 	return DoubleToLong(value, signed)
 }
 export function GetVariableInt(x: number | bigint): bigint | null {

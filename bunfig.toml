@@ -1,0 +1,16 @@
+[fmt]
+endOfLine = "lf"
+printWidth = 80
+tabWidth = 4
+useTabs = true
+semi = false
+singleQuote = false
+quoteProps = "as-needed"
+jsxSingleQuote = true
+trailingComma = "all"
+bracketSpacing = true
+arrowParens = "always"
+
+[lint.rules]
+no-loss-of-precision = "off"
+"@typescript-eslint/ban-ts-comment" = "off"

@@ -20,7 +20,9 @@ describe("PackAscii6", () => {
 		expect(PackAscii6("abc")).toBe(6382179)
 		expect(PackAscii6("AB")).toBe(16706)
 		expect(PackAscii6("\u007fAB")).toBe(8339778)
-		expect(PackAscii6("\u007f\u007f\u007f\u007f\u007f\u007f")).toBe(140185576636287)
+		expect(PackAscii6("\u007f\u007f\u007f\u007f\u007f\u007f")).toBe(
+			140185576636287,
+		)
 		expect(PackAscii6("ABCDEFG")).toBeNull()
 		expect(PackAscii6("¥")).toBeNull()
 		expect(PackAscii6("")).toBeNull()
@@ -44,7 +46,9 @@ describe("UnpackAscii6", () => {
 		expect(UnpackAscii6(6382179)).toBe("abc")
 		expect(UnpackAscii6(16706)).toBe("AB")
 		expect(UnpackAscii6(8339778)).toBe("\u007fAB")
-		expect(UnpackAscii6(140185576636287)).toBe("\u007f\u007f\u007f\u007f\u007f\u007f")
+		expect(UnpackAscii6(140185576636287)).toBe(
+			"\u007f\u007f\u007f\u007f\u007f\u007f",
+		)
 		expect(UnpackAscii6(0)).toBe("")
 	})
 })

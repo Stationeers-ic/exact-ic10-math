@@ -1,4 +1,9 @@
-export { DoubleToLong, GetVariableInt, GetVariableLong, LongToDouble } from "./functions"
+export {
+	DoubleToLong,
+	GetVariableInt,
+	GetVariableLong,
+	LongToDouble,
+} from "./functions"
 export * from "./bitwise"
 export * from "./math"
 export * from "./trigonometry"
@@ -11,7 +16,22 @@ export { PackAscii6, UnpackAscii6 } from "./ascii"
 
 // Default export containing all functions
 import { sll, sla, srl, sra, and, or, xor, nor, not, ext, ins } from "./bitwise"
-import { abs, add, sub, mul, div, mod, pow, sqrt, log, exp, min, max, lerp, move } from "./math"
+import {
+	abs,
+	add,
+	sub,
+	mul,
+	div,
+	mod,
+	pow,
+	sqrt,
+	log,
+	exp,
+	min,
+	max,
+	lerp,
+	move,
+} from "./math"
 import { sin, cos, tan, acos, asin, atan, atan2 } from "./trigonometry"
 import {
 	seq,

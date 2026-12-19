@@ -1,5 +1,10 @@
 import { describe, expect, test } from "bun:test"
-import { DoubleToLong, GetVariableInt, GetVariableLong, LongToDouble } from "../index"
+import {
+	DoubleToLong,
+	GetVariableInt,
+	GetVariableLong,
+	LongToDouble,
+} from "../index"
 
 describe("DoubleToLong", () => {
 	test("positive", () => {

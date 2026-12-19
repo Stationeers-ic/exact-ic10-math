@@ -243,6 +243,10 @@ export function snanz(a: number): BooleanLikeResult {
  * ```
  * @remarks In-game: select r? a(r?|num) b(r?|num) c(r?|num)
  */
-export function select<T extends number, K extends number>(a: number, b: T, c: K): T | K {
+export function select<T extends number, K extends number>(
+	a: number,
+	b: T,
+	c: K,
+): T | K {
 	return a !== 0 ? b : c
 }

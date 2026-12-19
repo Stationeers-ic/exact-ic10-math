@@ -8,12 +8,12 @@ A library that faithfully implements IC10 math, bitwise, and logic instructions 
 
 **TL;DR** — what this library provides:
 
--   Faithful IC10 math ops (add, sub, mul, div, pow, etc.) with in-game edge-case semantics
--   Bitwise and field operations (and, or, xor, sll/srl, ins/extr, etc.) matching IC10 behavior
--   CRC32 / string hashing that matches the game's hash function (`hashString`) for device names
--   Deterministic PRNG matching the game's `Random` behavior plus convenience `rand` helpers
--   ASCII packing helpers: `PackAscii6` and `UnpackAscii6` for packing up to 6 ASCII chars into a number
--   ESM and named exports usable in TypeScript and Node/Browser builds
+- Faithful IC10 math ops (add, sub, mul, div, pow, etc.) with in-game edge-case semantics
+- Bitwise and field operations (and, or, xor, sll/srl, ins/extr, etc.) matching IC10 behavior
+- CRC32 / string hashing that matches the game's hash function (`hashString`) for device names
+- Deterministic PRNG matching the game's `Random` behavior plus convenience `rand` helpers
+- ASCII packing helpers: `PackAscii6` and `UnpackAscii6` for packing up to 6 ASCII chars into a number
+- ESM and named exports usable in TypeScript and Node/Browser builds
 
 ## Installation
 
@@ -49,7 +49,16 @@ For ESM / TypeScript projects:
 Better for tree-shaking.
 
 ```ts
-import { sll, pow, sqrt, lerp, sin, cos, seq, select } from "@stationeers-ic/exact-ic10-math"
+import {
+	sll,
+	pow,
+	sqrt,
+	lerp,
+	sin,
+	cos,
+	seq,
+	select,
+} from "@stationeers-ic/exact-ic10-math"
 
 console.log(sll(1, 2)) // 4
 console.log(pow(2, 3)) // 8
@@ -86,8 +95,8 @@ console.log(UnpackAscii6(6382179)) // "abc"
 
 **Notes:**
 
--   `PackAscii6` packs up to 6 ASCII characters (8 bits per character) into a single number and returns that numeric value. It returns `null` for invalid inputs.
--   `UnpackAscii6` reverses the operation and returns the original string. It accepts an optional `signed` boolean (default `true`) for completeness; in the game the `signed` flag is always `true`.
+- `PackAscii6` packs up to 6 ASCII characters (8 bits per character) into a single number and returns that numeric value. It returns `null` for invalid inputs.
+- `UnpackAscii6` reverses the operation and returns the original string. It accepts an optional `signed` boolean (default `true`) for completeness; in the game the `signed` flag is always `true`.
 
 ### Random Number Generation
 
@@ -95,10 +104,10 @@ A deterministic PRNG that mirrors the game's behavior.
 
 **Key API:**
 
--   `new Random(seed?)` — create a generator; if omitted a seed is generated for you and available as `instance.seed`.
--   `rand(random?)` — convenience wrapper. Pass a `Random` instance to use its `nextDouble()`; calling `rand()` with no argument uses the internal global RNG. Prefer passing your own instance for independent or reproducible streams.
--   `Random.resetGlobalRandom(seed?)` — reseed (provide a `seed`) or clear (no args) the internal global RNG.
--   `Random.getGlobalRandomSeed()` — read the currently-set global seed (or `null` if none).
+- `new Random(seed?)` — create a generator; if omitted a seed is generated for you and available as `instance.seed`.
+- `rand(random?)` — convenience wrapper. Pass a `Random` instance to use its `nextDouble()`; calling `rand()` with no argument uses the internal global RNG. Prefer passing your own instance for independent or reproducible streams.
+- `Random.resetGlobalRandom(seed?)` — reseed (provide a `seed`) or clear (no args) the internal global RNG.
+- `Random.getGlobalRandomSeed()` — read the currently-set global seed (or `null` if none).
 
 **Why this matters:**
 
@@ -124,8 +133,8 @@ console.log(rngLineB.seed)
 
 **Notes:**
 
--   Tests validate specific integer sequences and floating outputs to ensure reproducible values across platforms.
--   For fully reproducible runs, keep and use your own `Random` instances rather than relying on the global RNG.
+- Tests validate specific integer sequences and floating outputs to ensure reproducible values across platforms.
+- For fully reproducible runs, keep and use your own `Random` instances rather than relying on the global RNG.
 
 #### Replaying Runs / Capturing Seeds
 

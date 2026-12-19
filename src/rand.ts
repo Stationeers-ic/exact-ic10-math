@@ -41,7 +41,9 @@ export class Random {
 		else this.seed = Random.clampTrunc(seed)
 
 		let num = 0
-		let num2 = Random.MSEED - (this.seed == Random.MSMALL ? Random.MBIG : Math.abs(this.seed))
+		let num2 =
+			Random.MSEED -
+			(this.seed == Random.MSMALL ? Random.MBIG : Math.abs(this.seed))
 		this.seedArray[55] = num2
 		let num3 = 1
 		for (let i = 1; i < 55; i++) {
@@ -96,7 +98,8 @@ export class Random {
 		return x / Random.MBIG
 	}
 	private static GenerateSeed(): number {
-		if (Random.RANDOM === null) Random.RANDOM = new Random(Math.floor(Math.random() * 0x80000000))
+		if (Random.RANDOM === null)
+			Random.RANDOM = new Random(Math.floor(Math.random() * 0x80000000))
 		return Random.RANDOM.next()
 	}
 	public static resetGlobalRandom(newGlobalSeed: number): void

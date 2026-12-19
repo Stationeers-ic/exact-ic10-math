@@ -1,5 +1,20 @@
 import { describe, expect, test } from "bun:test"
-import { abs, add, sub, mul, div, mod, pow, sqrt, log, exp, min, max, lerp, move } from "../math"
+import {
+	abs,
+	add,
+	sub,
+	mul,
+	div,
+	mod,
+	pow,
+	sqrt,
+	log,
+	exp,
+	min,
+	max,
+	lerp,
+	move,
+} from "../math"
 
 describe("math", () => {
 	test("abs", () => {
@@ -28,8 +43,12 @@ describe("math", () => {
 		expect(add(-1.5, -1.5)).toBe(-3)
 		expect(add(2147483647, 1)).toBe(2147483648)
 		expect(add(-2147483648, -1)).toBe(-2147483649)
-		expect(add(Number.MAX_SAFE_INTEGER + 1, 1)).toBe(Number.MAX_SAFE_INTEGER + 1)
-		expect(add(Number.MIN_SAFE_INTEGER - 1, -1)).toBe(Number.MIN_SAFE_INTEGER - 1)
+		expect(add(Number.MAX_SAFE_INTEGER + 1, 1)).toBe(
+			Number.MAX_SAFE_INTEGER + 1,
+		)
+		expect(add(Number.MIN_SAFE_INTEGER - 1, -1)).toBe(
+			Number.MIN_SAFE_INTEGER - 1,
+		)
 		expect(add(9223372036854776000, 1)).toBe(9223372036854776000)
 		expect(add(-9223372036854776000, -1)).toBe(-9223372036854776000)
 		expect(add(9223372036854777000, 1)).toBe(9223372036854778000)

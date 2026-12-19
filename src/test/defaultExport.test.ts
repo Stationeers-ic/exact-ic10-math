@@ -14,7 +14,7 @@ describe("default export", () => {
 		for (const key in bitwise) {
 			expect(Default).toHaveProperty(key)
 			expect(bitwise).toHaveProperty(key)
-			// @ts-ignore
+			// @ts-expect-error
 			expect(Default[key]).toBe(bitwise[key])
 		}
 	})
@@ -22,7 +22,7 @@ describe("default export", () => {
 		for (const key in math) {
 			expect(Default).toHaveProperty(key)
 			expect(math).toHaveProperty(key)
-			// @ts-ignore
+			// @ts-expect-error
 			expect(Default[key]).toBe(math[key])
 		}
 	})
@@ -30,7 +30,7 @@ describe("default export", () => {
 		for (const key in trigonometry) {
 			expect(Default).toHaveProperty(key)
 			expect(trigonometry).toHaveProperty(key)
-			// @ts-ignore
+			// @ts-expect-error
 			expect(Default[key]).toBe(trigonometry[key])
 		}
 	})
@@ -38,7 +38,7 @@ describe("default export", () => {
 		for (const key in comparison) {
 			expect(Default).toHaveProperty(key)
 			expect(comparison).toHaveProperty(key)
-			// @ts-ignore
+			// @ts-expect-error
 			expect(Default[key]).toBe(comparison[key])
 		}
 	})
@@ -46,21 +46,28 @@ describe("default export", () => {
 		for (const key in rounding) {
 			expect(Default).toHaveProperty(key)
 			expect(rounding).toHaveProperty(key)
-			// @ts-ignore
+			// @ts-expect-error
 			expect(Default[key]).toBe(rounding[key])
 		}
 	})
 	test("contains rand", () => {
 		expect(Default).toHaveProperty("rand")
 		expect(rand).toBeDefined()
-		// @ts-ignore
+		// @ts-expect-error
 		expect(Default.rand).toBe(rand)
 	})
 	test("doesn't contain other", () => {
-		const all = { ...bitwise, ...math, ...trigonometry, ...comparison, ...rounding, rand }
+		const all = {
+			...bitwise,
+			...math,
+			...trigonometry,
+			...comparison,
+			...rounding,
+			rand,
+		}
 		for (const key in Default) {
 			expect(all).toHaveProperty(key)
-			// @ts-ignore
+			// @ts-expect-error
 			expect(all[key]).toBe(Default[key])
 		}
 	})

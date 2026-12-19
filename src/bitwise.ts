@@ -1,4 +1,10 @@
-import { GetVariableInt, GetVariableLong, LongToDouble, DoubleToLong, MASK53 } from "./functions"
+import {
+	GetVariableInt,
+	GetVariableLong,
+	LongToDouble,
+	DoubleToLong,
+	MASK53,
+} from "./functions"
 
 /**
  * Returns the result of logically left-shifting.
@@ -14,7 +20,7 @@ export function sll(a: number, b: number): number | null {
 	if (vL == null) return null
 	const vI = GetVariableInt(b)
 	if (vI == null) return null
-	return LongToDouble(vL << vI % 64n)
+	return LongToDouble(vL << (vI % 64n))
 }
 /**
  * Alias for `sll` (logical shift left).
@@ -40,7 +46,7 @@ export function srl(a: number, b: number): number | null {
 	if (vL == null) return null
 	const vI = GetVariableInt(b)
 	if (vI == null) return null
-	return LongToDouble(vL >> vI % 64n)
+	return LongToDouble(vL >> (vI % 64n))
 }
 /**
  * Returns the result of arithmetically (signed) right-shifting.
@@ -57,7 +63,7 @@ export function sra(a: number, b: number): number | null {
 	if (vL == null) return null
 	const vI = GetVariableInt(b)
 	if (vI == null) return null
-	return LongToDouble(vL >> vI % 64n)
+	return LongToDouble(vL >> (vI % 64n))
 }
 
 /**
